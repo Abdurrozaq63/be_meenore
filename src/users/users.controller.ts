@@ -25,6 +25,7 @@ export class UsersController {
   @Get('me')
   @UseGuards(JwtAuthGuard)
   getMe(@CurrentUser() user: AuthenticatedUser) {
+    console.log('check autentikasi');
     return this.usersService.findById(user.userId);
   }
 
